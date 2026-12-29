@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Korpen Neon</title>
+  <style>
+    body {
+      background: #100321;
+      color: #fff5fa;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    h1 { color: #00f5ff; }
+    a {
+      color: #ff3179;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>KORPEN NEON</h1>
+  <p>Personal Volvo EX40 battery widget</p>
+  <a id="open" hidden>Öppna Scriptable</a>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+
+    history.replaceState(null, "", location.pathname);
+
+    if (code && state) {
+      const link = document.getElementById("open");
+      link.href = "scriptable:///run/KorpenNeon?"
+        + new URLSearchParams({code, state});
+      link.hidden = false;
+    }
+  </script>
+</body>
+</html>
